@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Songs That Remind Me of You 🖤</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0608;
+    --bg2: #140a0c;
+    --bg3: #1c0e11;
+    --card: #1a0c0f;
+    --card2: #221016;
+    --red: #8b1a2e;
+    --red2: #c4243f;
+    --red3: #e8395a;
+    --rose: #d4537e;
+    --gold: #c9a84c;
+    --text: #f0e6e9;
+    --text2: #b89ca2;
+    --text3: #7d5f67;
+    --border: rgba(139,26,46,0.25);
+    --border2: rgba(139,26,46,0.5);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Ambient background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 30% 20%, rgba(139,26,46,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, rgba(196,36,63,0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 4rem 0 2.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2.5rem;
+  }
+
+  .header-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--red2);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+
+  header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 0.8rem;
+  }
+
+  header h1 em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .header-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--text3);
+    margin-bottom: 1.5rem;
+  }
+
+  .header-meta {
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 0.1em;
+  }
+
+  .heart-divider {
+    color: var(--red2);
+    margin: 0 0.5rem;
+  }
+
+  /* NOW PLAYING PLAYER */
+  .player {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .player::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--red2), var(--rose), transparent);
+  }
+
+  .player-top {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .album-art {
+    width: 72px;
+    height: 72px;
+    border-radius: 8px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .album-art svg {
+    width: 28px;
+    height: 28px;
+    color: var(--text3);
+  }
+
+  .album-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .album-art.spinning {
+    animation: spin 8s linear infinite;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .player-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .player-status {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--red2);
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .player-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 0.2rem;
+  }
+
+  .player-artist {
+    font-size: 12px;
+    color: var(--text2);
+  }
+
+  /* Progress bar */
+  .progress-area {
+    margin-bottom: 1rem;
+  }
+
+  .progress-bar-wrap {
+    position: relative;
+    height: 3px;
+    background: var(--bg3);
+    border-radius: 2px;
+    cursor: pointer;
+    margin-bottom: 0.4rem;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--red), var(--rose));
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.5s linear;
+    position: relative;
+  }
+
+  .progress-fill::after {
+    content: '';
+    position: absolute;
+    right: -4px;
+    top: -3px;
+    width: 9px;
+    height: 9px;
+    background: var(--rose);
+    border-radius: 50%;
+  }
+
+  .progress-times {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--text3);
+  }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .ctrl-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s;
+    padding: 0.3rem;
+  }
+
+  .ctrl-btn:hover { color: var(--text); }
+
+  .ctrl-btn.play-btn {
+    width: 46px;
+    height: 46px;
+    background: var(--red2);
+    border-radius: 50%;
+    color: white;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .ctrl-btn.play-btn:hover {
+    background: var(--red3);
+    transform: scale(1.05);
+  }
+
+  .ctrl-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+  }
+
+  .ctrl-btn.play-btn svg { width: 18px; height: 18px; }
+
+  .volume-area {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+  }
+
+  .volume-area svg {
+    width: 16px;
+    height: 16px;
+    fill: var(--text3);
+    flex-shrink: 0;
+  }
+
+  .volume-slider {
+    -webkit-appearance: none;
+    width: 70px;
+    height: 3px;
+    background: var(--bg3);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    background: var(--rose);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  /* SONG LIST */
+  .song-list-header {
+    display: grid;
+    grid-template-columns: 32px 1fr 1fr 60px;
+    gap: 0.5rem;
+    padding: 0 1rem 0.6rem;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text3);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0.5rem;
+  }
+
+  .song-list { list-style: none; }
+
+  .song-item {
+    display: grid;
+    grid-template-columns: 32px 1fr 1fr 60px;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+    border: 1px solid transparent;
+    margin-bottom: 2px;
+  }
+
+  .song-item:hover {
+    background: var(--card);
+    border-color: var(--border);
+    grid-template-columns: 32px 1fr 1fr 90px;
+  }
+
+  .song-item.active {
+    background: var(--card2);
+    border-color: var(--border2);
+  }
+
+  .song-num {
+    font-size: 12px;
+    color: var(--text3);
+    text-align: center;
+  }
+
+  .song-item.active .song-num { color: var(--red2); }
+
+  .song-main { min-width: 0; }
+
+  .song-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 1px;
+  }
+
+  .song-item.active .song-name { color: var(--rose); }
+
+  .song-artist-small {
+    font-size: 11px;
+    color: var(--text3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .song-reason {
+    font-size: 11px;
+    color: var(--text2);
+    font-style: italic;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .song-duration {
+    font-size: 11px;
+    color: var(--text3);
+    text-align: right;
+  }
+
+  /* Playing animation */
+  .playing-bars {
+    display: none;
+    gap: 2px;
+    align-items: flex-end;
+    height: 14px;
+  }
+
+  .song-item.active .playing-bars { display: flex; }
+  .song-item.active .song-num-static { display: none; }
+
+  .bar {
+    width: 3px;
+    background: var(--red2);
+    border-radius: 1px;
+    animation: barAnim 0.8s ease-in-out infinite alternate;
+  }
+  .bar:nth-child(2) { animation-delay: 0.15s; }
+  .bar:nth-child(3) { animation-delay: 0.3s; }
+
+  @keyframes barAnim {
+    from { height: 4px; }
+    to { height: 14px; }
+  }
+
+  /* ADD SONG SECTION */
+  .add-section {
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--border);
+    padding-top: 2rem;
+  }
+
+  .add-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--text2);
+    margin-bottom: 1.2rem;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .form-group.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text3);
+  }
+
+  input, textarea {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    padding: 0.65rem 0.8rem;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  input::placeholder, textarea::placeholder { color: var(--text3); }
+
+  input:focus, textarea:focus {
+    border-color: var(--border2);
+  }
+
+  textarea { resize: vertical; min-height: 64px; }
+
+  .add-btn {
+    background: var(--red);
+    color: var(--text);
+    border: none;
+    border-radius: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 0.4rem;
+  }
+
+  .add-btn:hover { background: var(--red2); }
+  .add-btn:active { transform: scale(0.98); }
+
+  /* LOVE NOTE */
+  .love-note {
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .love-note p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--text3);
+    line-height: 1.8;
+  }
+
+  .love-note .sig {
+    margin-top: 0.8rem;
+    font-size: 12px;
+    color: var(--red2);
+    letter-spacing: 0.15em;
+  }
+
+  /* YOUTUBE hidden */
+  #yt-player { display: none; }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--card2);
+    border: 1px solid var(--border2);
+    color: var(--text);
+    font-size: 12px;
+    padding: 0.7rem 1.2rem;
+    border-radius: 6px;
+    transition: transform 0.3s;
+    z-index: 100;
+    white-space: nowrap;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* SONG ACTIONS */
+  .song-actions {
+    display: none;
+    gap: 6px;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .song-item:hover .song-actions { display: flex; }
+  .song-item:hover .song-duration { display: none; }
+
+  .action-btn {
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 3px 6px;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    transition: all 0.15s;
+  }
+
+  .action-btn.edit {
+    color: var(--text2);
+    border-color: var(--border);
+  }
+
+  .action-btn.edit:hover {
+    color: var(--text);
+    border-color: var(--border2);
+    background: var(--bg3);
+  }
+
+  .action-btn.del {
+    color: var(--text3);
+    border-color: transparent;
+  }
+
+  .action-btn.del:hover {
+    color: var(--red2);
+    border-color: rgba(196,36,63,0.3);
+  }
+
+  /* EDIT MODAL OVERLAY */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--card2);
+    border: 1px solid var(--border2);
+    border-radius: 12px;
+    padding: 1.8rem;
+    width: 100%;
+    max-width: 480px;
+    position: relative;
+  }
+
+  .modal::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    border-radius: 12px 12px 0 0;
+    background: linear-gradient(90deg, transparent, var(--red2), var(--rose), transparent);
+  }
+
+  .modal h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--text);
+    margin-bottom: 1.2rem;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    color: var(--text3);
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    transition: color 0.15s;
+  }
+
+  .modal-close:hover { color: var(--text); }
+
+  .modal-btns {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    justify-content: flex-end;
+  }
+
+  .btn-cancel {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text2);
+    border-radius: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+
+  .btn-cancel:hover { border-color: var(--border2); }
+
+  .btn-save {
+    background: var(--red);
+    border: none;
+    color: var(--text);
+    border-radius: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .btn-save:hover { background: var(--red2); }
+
+  @media (max-width: 600px) {
+    .song-list-header, .song-item { grid-template-columns: 28px 1fr 50px; }
+    .song-list-header .col-reason, .song-reason { display: none; }
+    .form-grid { grid-template-columns: 1fr; }
+    .controls { gap: 1rem; }
+    .volume-area { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <p class="header-eyebrow">A playlist made with love</p>
+    <h1>Songs That Remind Me<br>of <em>You</em></h1>
+    <p class="header-subtitle">every note, a memory of us</p>
+    <p class="header-meta">
+      <span id="song-count">0 songs</span>
+      <span class="heart-divider">♥</span>
+      <span id="total-time">0 min</span>
+    </p>
+  </header>
+
+  <!-- PLAYER -->
+  <div class="player">
+    <div class="player-top">
+      <div class="album-art" id="album-art">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M9 18V5l12-2v13M9 18c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-2c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/>
+        </svg>
+      </div>
+      <div class="player-info">
+        <p class="player-status" id="player-status">select a song</p>
+        <p class="player-title" id="player-title">—</p>
+        <p class="player-artist" id="player-artist">—</p>
+      </div>
+    </div>
+
+    <div class="progress-area">
+      <div class="progress-bar-wrap" id="progress-bar" onclick="seekTo(event)">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="progress-times">
+        <span id="time-cur">0:00</span>
+        <span id="time-total">0:00</span>
+      </div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:1rem;">
+      <div class="controls">
+        <button class="ctrl-btn" onclick="prevSong()" aria-label="Previous">
+          <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+        </button>
+        <button class="ctrl-btn play-btn" id="play-btn" onclick="togglePlay()" aria-label="Play">
+          <svg id="play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button class="ctrl-btn" onclick="nextSong()" aria-label="Next">
+          <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zm2-8.14 5.5 2.14-5.5 2.14V9.86zM16 6h2v12h-2z"/></svg>
+        </button>
+      </div>
+      <div class="volume-area">
+        <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+        <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="80" oninput="setVolume(this.value)">
+      </div>
+    </div>
+
+    <div id="tidal-embed-wrap" style="display:none; margin-top:1rem; border-radius:8px; overflow:hidden;">
+      <iframe id="tidal-iframe"
+        frameborder="0"
+        allow="encrypted-media"
+        style="width:100%; height:96px; border:none; border-radius:8px;">
+      </iframe>
+    </div>
+  </div>
+
+  <!-- SONG LIST -->
+  <div class="song-list-header">
+    <span>#</span>
+    <span>Song</span>
+    <span class="col-reason">Reminds me of you because…</span>
+    <span style="text-align:right">Time</span>
+  </div>
+
+  <ul class="song-list" id="song-list">
+    <!-- songs rendered here -->
+  </ul>
+
+  <p id="empty-msg" style="text-align:center; color:var(--text3); font-style:italic; font-family:'Cormorant Garamond',serif; font-size:1.1rem; padding:2rem 0;">
+    No songs yet — add the first one below ♥
+  </p>
+
+  <!-- ADD SONG -->
+  <div class="add-section">
+    <h2>+ Add a song</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Song title *</label>
+        <input type="text" id="inp-title" placeholder="e.g. Perfect">
+      </div>
+      <div class="form-group">
+        <label>Artist *</label>
+        <input type="text" id="inp-artist" placeholder="e.g. Ed Sheeran">
+      </div>
+      <div class="form-group full">
+        <label>Tidal link (for playback)</label>
+        <input type="text" id="inp-yt" placeholder="https://tidal.com/browse/track/...">
+      </div>
+      <div class="form-group full">
+        <label>Why does it remind you of him?</label>
+        <textarea id="inp-reason" placeholder="e.g. This was playing the first time we danced together…"></textarea>
+      </div>
+    </div>
+    <button class="add-btn" onclick="addSong()">Add to playlist ♥</button>
+  </div>
+
+  <!-- EXPORT / IMPORT -->
+  <div class="add-section" style="margin-top:1.5rem;">
+    <h2 style="margin-bottom:0.8rem;">↕ Export & Import songs</h2>
+    <p style="font-size:12px; color:var(--text3); margin-bottom:1rem; line-height:1.7;">Use this to back up your songs or move them to the hosted version of your site.</p>
+    <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+      <button class="add-btn" onclick="exportSongs()" style="background:var(--bg3); border:1px solid var(--border2);">⬇ Export my songs</button>
+      <label class="add-btn" style="background:var(--bg3); border:1px solid var(--border2); cursor:pointer;">
+        ⬆ Import songs
+        <input type="file" id="import-file" accept=".json" onchange="importSongs(event)" style="display:none;">
+      </label>
+    </div>
+  </div>
+
+  <!-- LOVE NOTE -->
+  <div class="love-note">
+    <p>Every song is a piece of my heart,<br>wrapped in a melody just for you.</p>
+    <p class="sig">— with all my love ♥</p>
+  </div>
+
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal-overlay" id="edit-modal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+    <h3>Edit song</h3>
+    <input type="hidden" id="edit-idx">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Song title *</label>
+        <input type="text" id="edit-title" placeholder="e.g. Perfect">
+      </div>
+      <div class="form-group">
+        <label>Artist *</label>
+        <input type="text" id="edit-artist" placeholder="e.g. Ed Sheeran">
+      </div>
+      <div class="form-group full">
+        <label>Tidal link</label>
+        <input type="text" id="edit-yt" placeholder="https://tidal.com/browse/track/...">
+      </div>
+      <div class="form-group full">
+        <label>Why does it remind you of him?</label>
+        <textarea id="edit-reason" placeholder="e.g. This was playing the first time we danced together…"></textarea>
+      </div>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-save" onclick="saveEdit()">Save changes ♥</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ─────────────────────────────────────────────────────────────────────
+let songs = JSON.parse(localStorage.getItem('playlist-songs') || '[]');
+let currentIdx = -1;
+
+function save() {
+  localStorage.setItem('playlist-songs', JSON.stringify(songs));
+}
+
+// ── TIDAL HELPERS ─────────────────────────────────────────────────────────────
+function extractTidalId(url) {
+  if (!url) return null;
+  // matches /track/12345 or /tracks/12345
+  const m = url.match(/\/tracks?\/?(\d+)/i);
+  return m ? m[1] : null;
+}
+
+function loadTidalTrack(trackId) {
+  const wrap = document.getElementById('tidal-embed-wrap');
+  const iframe = document.getElementById('tidal-iframe');
+  if (!trackId) {
+    wrap.style.display = 'none';
+    iframe.src = '';
+    return;
+  }
+  iframe.src = 'https://embed.tidal.com/tracks/' + trackId + '?layout=gridify';
+  wrap.style.display = 'block';
+}
+
+// ── PLAYBACK ──────────────────────────────────────────────────────────────────
+function playSong(idx) {
+  if (idx < 0 || idx >= songs.length) return;
+  currentIdx = idx;
+  const s = songs[idx];
+
+  document.getElementById('player-title').textContent = s.title;
+  document.getElementById('player-artist').textContent = s.artist;
+  document.getElementById('player-status').textContent = '♥ now playing';
+  document.getElementById('progress-fill').style.width = '0%';
+  document.getElementById('time-cur').textContent = '0:00';
+  document.getElementById('time-total').textContent = '0:00';
+
+  renderList();
+
+  const tid = extractTidalId(s.youtube);
+  if (tid) {
+    loadTidalTrack(tid);
+  } else {
+    loadTidalTrack(null);
+    showToast('No Tidal link — add one to play audio ♥');
+  }
+}
+
+function togglePlay() {
+  if (currentIdx === -1 && songs.length > 0) playSong(0);
+}
+
+function nextSong() {
+  if (songs.length === 0) return;
+  playSong((currentIdx + 1) % songs.length);
+}
+
+function prevSong() {
+  if (songs.length === 0) return;
+  playSong((currentIdx - 1 + songs.length) % songs.length);
+}
+
+function seekTo() {}
+function setVolume() {}
+
+// ── RENDER ────────────────────────────────────────────────────────────────────
+function renderList() {
+  const ul = document.getElementById('song-list');
+  const empty = document.getElementById('empty-msg');
+  empty.style.display = songs.length ? 'none' : 'block';
+
+  ul.innerHTML = songs.map((s, i) => `
+    <li class="song-item ${i === currentIdx ? 'active' : ''}" onclick="handleRowClick(event, ${i})">
+      <div class="song-num">
+        <span class="song-num-static">${i + 1}</span>
+        <div class="playing-bars">
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        </div>
+      </div>
+      <div class="song-main">
+        <div class="song-name">${esc(s.title)}</div>
+        <div class="song-artist-small">${esc(s.artist)}</div>
+      </div>
+      <div class="song-reason">${esc(s.reason || '—')}</div>
+      <div class="song-duration">${s.duration || '—'}</div>
+      <div class="song-actions">
+        <button class="action-btn edit" onclick="openEdit(event,${i})">edit</button>
+        <button class="action-btn del" onclick="deleteSong(event,${i})">✕</button>
+      </div>
+    </li>
+  `).join('');
+
+  document.getElementById('song-count').textContent = songs.length + ' song' + (songs.length !== 1 ? 's' : '');
+}
+
+function handleRowClick(e, idx) {
+  if (e.target.closest('.song-actions')) return;
+  playSong(idx);
+}
+
+function esc(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ── ADD SONG ──────────────────────────────────────────────────────────────────
+function addSong() {
+  const title = document.getElementById('inp-title').value.trim();
+  const artist = document.getElementById('inp-artist').value.trim();
+  const yt = document.getElementById('inp-yt').value.trim();
+  const reason = document.getElementById('inp-reason').value.trim();
+
+  if (!title || !artist) { showToast('Please add at least a title and artist ♥'); return; }
+
+  songs.push({ title, artist, youtube: yt, reason, duration: '—' });
+  save();
+  renderList();
+
+  document.getElementById('inp-title').value = '';
+  document.getElementById('inp-artist').value = '';
+  document.getElementById('inp-yt').value = '';
+  document.getElementById('inp-reason').value = '';
+
+  showToast('Added "' + title + '" to your playlist ♥');
+}
+
+// ── EDIT & DELETE ─────────────────────────────────────────────────────────────
+function openEdit(e, idx) {
+  e.stopPropagation();
+  const s = songs[idx];
+  document.getElementById('edit-idx').value = idx;
+  document.getElementById('edit-title').value = s.title;
+  document.getElementById('edit-artist').value = s.artist;
+  document.getElementById('edit-yt').value = s.youtube || '';
+  document.getElementById('edit-reason').value = s.reason || '';
+  document.getElementById('edit-modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('edit-modal').classList.remove('open');
+}
+
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('edit-modal')) closeModal();
+}
+
+function saveEdit() {
+  const idx = parseInt(document.getElementById('edit-idx').value);
+  const title = document.getElementById('edit-title').value.trim();
+  const artist = document.getElementById('edit-artist').value.trim();
+  if (!title || !artist) { showToast('Please fill in title and artist ♥'); return; }
+  songs[idx] = {
+    ...songs[idx],
+    title,
+    artist,
+    youtube: document.getElementById('edit-yt').value.trim(),
+    reason: document.getElementById('edit-reason').value.trim()
+  };
+  save();
+  renderList();
+  if (idx === currentIdx) {
+    document.getElementById('player-title').textContent = title;
+    document.getElementById('player-artist').textContent = artist;
+    loadTidalTrack(extractTidalId(songs[idx].youtube));
+  }
+  closeModal();
+  showToast('Song updated ♥');
+}
+
+function deleteSong(e, idx) {
+  e.stopPropagation();
+  const title = songs[idx].title;
+  if (!confirm('Remove "' + title + '" from your playlist?')) return;
+  songs.splice(idx, 1);
+  if (currentIdx === idx) {
+    currentIdx = -1;
+    document.getElementById('player-title').textContent = '—';
+    document.getElementById('player-artist').textContent = '—';
+    document.getElementById('player-status').textContent = 'select a song';
+    loadTidalTrack(null);
+  } else if (currentIdx > idx) {
+    currentIdx--;
+  }
+  save();
+  renderList();
+  showToast('"' + title + '" removed');
+}
+
+// ── EXPORT / IMPORT ───────────────────────────────────────────────────────────
+function exportSongs() {
+  if (songs.length === 0) { showToast('No songs to export yet ♥'); return; }
+  const blob = new Blob([JSON.stringify(songs, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'my-playlist-songs.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('Songs exported! ♥');
+}
+
+function importSongs(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      const imported = JSON.parse(ev.target.result);
+      if (!Array.isArray(imported)) throw new Error();
+      const valid = imported.filter(s => s.title && s.artist);
+      if (valid.length === 0) { showToast('No valid songs found in file'); return; }
+      const existing = new Set(songs.map(s => s.title + '|' + s.artist));
+      const newOnes = valid.filter(s => !existing.has(s.title + '|' + s.artist));
+      songs = [...songs, ...newOnes];
+      save();
+      renderList();
+      showToast('Imported ' + newOnes.length + ' song' + (newOnes.length !== 1 ? 's' : '') + ' ♥');
+    } catch {
+      showToast('Could not read that file — make sure it\'s a playlist export ♥');
+    }
+    e.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+// ── TOAST ─────────────────────────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+renderList();
+</script>
+</body>
+</html>
